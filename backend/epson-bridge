@@ -1,0 +1,65 @@
+#!/bin/bash
+#
+# CUPS backend for Epson Connect bridge
+# Receives PostScript data from CUPS and passes it to the Python uploader
+#
+
+# Device discovery mode - called with no arguments
+if [ $# -eq 0 ]; then
+    echo "direct epson-bridge:/ \"Epson Connect\" \"Epson Connect Virtual Printer\""
+    exit 0
+fi
+
+# Print mode - called with arguments
+# $1 = job-id
+# $2 = user
+# $3 = title
+# $4 = copies
+# $5 = options (key=value pairs)
+# $6 = filename (or stdin if empty)
+
+JOB_ID="$1"
+USER="$2"
+TITLE="$3"
+COPIES="$4"
+OPTIONS="$5"
+FILE="$6"
+
+SPOOL_DIR="/var/spool/cups-epson"
+mkdir -p "$SPOOL_DIR"
+
+TIMESTAMP=$(date +%s)
+PS_FILE="${SPOOL_DIR}/job_${JOB_ID}_${TIMESTAMP}.ps"
+
+# Read print data
+if [ -n "$FILE" ] && [ -f "$FILE" ]; then
+    cp "$FILE" "$PS_FILE"
+else
+    cat > "$PS_FILE"
+fi
+
+# Log the job
+logger -t epson-bridge "Received job $JOB_ID from $USER: $TITLE (${COPIES} copies)"
+echo "D: epson-bridge: Job $JOB_ID - $TITLE, options: $OPTIONS" >&2
+
+# Call Python uploader
+export EPSON_JOB_ID="$JOB_ID"
+export EPSON_USER="$USER"
+export EPSON_TITLE="$TITLE"
+export EPSON_COPIES="$COPIES"
+export EPSON_OPTIONS="$OPTIONS"
+export EPSON_PS_FILE="$PS_FILE"
+
+python3 /app/upload.py
+RESULT=$?
+
+# Clean up
+rm -f "$PS_FILE"
+
+if [ $RESULT -eq 0 ]; then
+    echo "D: epson-bridge: Job $JOB_ID submitted to Epson Connect successfully" >&2
+else
+    echo "E: epson-bridge: Job $JOB_ID failed with exit code $RESULT" >&2
+fi
+
+exit $RESULT
