@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Called by the CUPS backend to process a print job.
-Converts PostScript to PDF and submits to Epson Connect.
+Converts PostScript to PDF and sends via email to the printer.
 """
 
 import os
@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 import config
-from epson_api import submit_print_job, _map_cups_options_to_settings
+from email_sender import send_print_email
 
 
 def convert_ps_to_pdf(ps_path, pdf_path):
@@ -33,14 +33,6 @@ def convert_ps_to_pdf(ps_path, pdf_path):
         print(f"  ghostscript error: {result.stderr}", file=sys.stderr)
         raise RuntimeError(f"ghostscript failed: {result.stderr}")
     print(f"  PDF created: {os.path.basename(pdf_path)}", file=sys.stderr)
-
-
-def detect_print_mode(file_path):
-    """Detect print mode based on file content/type."""
-    ext = os.path.splitext(file_path)[1].lower()
-    if ext in (".jpg", ".jpeg", ".png"):
-        return "photo"
-    return config.DEFAULT_PRINT_MODE
 
 
 def main():
@@ -70,21 +62,18 @@ def main():
             print(f"Failed to convert: {e}", file=sys.stderr)
             sys.exit(1)
 
-    # Build print settings from CUPS options
-    print_settings = _map_cups_options_to_settings(options, copies)
-    print_mode = detect_print_mode(ps_file)
-
-    # Truncate title to 256 chars (Epson API limit)
-    job_name = title[:256] if title else f"job_{job_id}"
+    # Build a descriptive title
+    job_name = title[:256] if title else f"MailPrinter_job_{job_id}"
+    copies_info = f" x{copies}" if copies and copies != "1" else ""
+    if copies_info:
+        job_name = f"{job_name}{copies_info}"
 
     try:
-        result_job_id = submit_print_job(
-            job_name, print_mode, print_settings, pdf_file
-        )
-        print(f"Job {job_id} submitted to Epson Connect as {result_job_id}",
+        send_print_email(pdf_file, title=job_name, options_str=options)
+        print(f"Job {job_id} sent via email to {config.TO_EMAIL}",
               file=sys.stderr)
     except Exception as e:
-        print(f"Failed to submit to Epson Connect: {e}", file=sys.stderr)
+        print(f"Failed to send email: {e}", file=sys.stderr)
         sys.exit(1)
     finally:
         # Clean up converted PDF if we created it

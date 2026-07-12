@@ -2,7 +2,7 @@
 set -e
 
 echo "=========================================="
-echo " Epson Connect Virtual Printer Bridge"
+echo " Mail Printer - Email-based Print Bridge"
 echo "=========================================="
 
 # Ensure data directory exists
@@ -25,20 +25,21 @@ echo "CUPS started (PID $CUPS_PID)"
 echo "Setting up printer..."
 /scripts/setup_printer.sh
 
-# Handle authorization
+# Validate email configuration
 echo ""
-echo "Checking Epson Connect authorization..."
+echo "Validating email configuration..."
 python3 -c "
 import sys
 sys.path.insert(0, '/app')
-from auth import wait_for_authorization
-wait_for_authorization()
+from auth import wait_for_config
+wait_for_config()
 "
 
 echo ""
 echo "=========================================="
 echo " Printer is ready!"
-echo " IPP endpoint: ipp://localhost:631/printers/EpsonConnect"
+echo " IPP endpoint: ipp://localhost:631/printers/MailPrinter"
+echo " Emails will be sent to: ${TO_EMAIL:-<not set>}"
 echo "=========================================="
 echo ""
 

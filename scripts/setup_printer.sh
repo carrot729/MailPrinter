@@ -1,10 +1,10 @@
 #!/bin/bash
-# Register the Epson Connect virtual printer in CUPS
+# Register the Mail Printer virtual printer in CUPS
 
-PRINTER_NAME="EpsonConnect"
-PRINTER_DISPLAY="Epson Connect Virtual Printer"
-PPD_FILE="/etc/cups/ppd/EpsonConnect.ppd"
-BACKEND="epson-bridge"
+PRINTER_NAME="MailPrinter"
+PRINTER_DISPLAY="Mail Printer Virtual Printer"
+PPD_FILE="/etc/cups/ppd/MailPrinter.ppd"
+BACKEND="mail-printer"
 
 # Check if printer already exists
 if lpstat -p "$PRINTER_NAME" &>/dev/null; then

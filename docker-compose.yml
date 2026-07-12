@@ -1,28 +1,24 @@
 services:
-  epson-bridge:
+  mail-printer:
     build: .
-    container_name: epson-print-bridge
+    container_name: mail-printer
     ports:
       - "631:631"    # IPP
-      - "8080:8080"  # OAuth callback
     volumes:
-      - token-data:/data
+      - data:/data
     environment:
-      # Epson Connect API credentials (register at developer.epsonconnect.com)
-      - EPSON_CLIENT_ID=${EPSON_CLIENT_ID}
-      - EPSON_CLIENT_SECRET=${EPSON_CLIENT_SECRET}
-      - EPSON_API_KEY=${EPSON_API_KEY}
-      # API endpoints (use dummy for testing)
-      - EPSON_API_BASE=${EPSON_API_BASE:-https://api.epsonconnect.com/api/2}
-      - EPSON_AUTH_URL=${EPSON_AUTH_URL:-https://auth.epsonconnect.com/auth}
-      - UPLOAD_BASE=${UPLOAD_BASE:-https://upload.epsonconnect.com}
-      # OAuth callback
-      - REDIRECT_URI=${REDIRECT_URI:-http://localhost:8080/callback}
-      # Default print settings
-      - DEFAULT_PRINT_MODE=${DEFAULT_PRINT_MODE:-document}
-      - DEFAULT_PAPER_SIZE=${DEFAULT_PAPER_SIZE:-ps_a4}
-      - DEFAULT_COLOR_MODE=${DEFAULT_COLOR_MODE:-color}
+      # SMTP settings for sending print jobs via email
+      - SMTP_HOST=${SMTP_HOST:-smtp.gmail.com}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      - SMTP_USE_TLS=${SMTP_USE_TLS:-true}
+      # Sender (your email) and recipient (printer's email)
+      - FROM_EMAIL=${FROM_EMAIL}
+      - TO_EMAIL=${TO_EMAIL}
+      # Optional subject prefix (some printers parse this)
+      - SUBJECT_PREFIX=${SUBJECT_PREFIX:-[Print]}
     restart: unless-stopped
 
 volumes:
-  token-data:
+  data:

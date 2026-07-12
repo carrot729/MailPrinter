@@ -1,38 +1,18 @@
 import os
 
-# Epson Connect API
-EPSON_CLIENT_ID = os.environ.get("EPSON_CLIENT_ID", "")
-EPSON_CLIENT_SECRET = os.environ.get("EPSON_CLIENT_SECRET", "")
-EPSON_API_KEY = os.environ.get("EPSON_API_KEY", "")
+# SMTP settings for sending print jobs via email
+SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
+SMTP_PORT = int(os.environ.get("SMTP_PORT", "587"))
+SMTP_USER = os.environ.get("SMTP_USER", "")
+SMTP_PASS = os.environ.get("SMTP_PASS", "")
+SMTP_USE_TLS = os.environ.get("SMTP_USE_TLS", "true").lower() == "true"
 
-# API endpoints
-EPSON_API_BASE = os.environ.get(
-    "EPSON_API_BASE", "https://api.epsonconnect.com/api/2"
-)
-EPSON_AUTH_URL = os.environ.get(
-    "EPSON_AUTH_URL", "https://auth.epsonconnect.com/auth"
-)
-UPLOAD_BASE = os.environ.get(
-    "UPLOAD_BASE", "https://upload.epsonconnect.com"
-)
+# Sender (user's email) and recipient (printer's email)
+FROM_EMAIL = os.environ.get("FROM_EMAIL", "")
+TO_EMAIL = os.environ.get("TO_EMAIL", "")
 
-# OAuth callback
-CALLBACK_PORT = int(os.environ.get("CALLBACK_PORT", "8080"))
-CALLBACK_HOST = os.environ.get("CALLBACK_HOST", "0.0.0.0")
-REDIRECT_URI = os.environ.get(
-    "REDIRECT_URI", "http://localhost:8080/callback"
-)
-
-# Token storage
-TOKEN_FILE = os.environ.get("TOKEN_FILE", "/data/tokens.json")
-
-# Default print settings
-DEFAULT_PRINT_MODE = os.environ.get("DEFAULT_PRINT_MODE", "document")
-DEFAULT_PAPER_SIZE = os.environ.get("DEFAULT_PAPER_SIZE", "ps_a4")
-DEFAULT_PAPER_TYPE = os.environ.get("DEFAULT_PAPER_TYPE", "pt_plainpaper")
-DEFAULT_COLOR_MODE = os.environ.get("DEFAULT_COLOR_MODE", "color")
-DEFAULT_PRINT_QUALITY = os.environ.get("DEFAULT_PRINT_QUALITY", "normal")
-DEFAULT_PAPER_SOURCE = os.environ.get("DEFAULT_PAPER_SOURCE", "auto")
+# Print settings passed in email subject (printer-dependent)
+SUBJECT_PREFIX = os.environ.get("SUBJECT_PREFIX", "[Print]")
 
 # Spool
 SPOOL_DIR = os.environ.get("SPOOL_DIR", "/var/spool/cups-epson")
