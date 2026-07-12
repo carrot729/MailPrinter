@@ -1,0 +1,72 @@
+*PPD-Adobe: "4.3"
+*FormatVersion: "4.3"
+*FileVersion: "1.0"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "MAILPR.PPD"
+*Manufacturer: "Generic"
+*Product: "(Mail Printer Virtual Printer)"
+*cupsVersion: 2.4
+*ModelName: "Mail Printer Virtual Printer"
+*ShortNickName: "MailPrinter"
+*NickName: "Mail Printer - Email-based Virtual Printer"
+*PSVersion: "(3010.000) 0"
+*LanguageLevel: "3"
+*ColorDevice: True
+*DefaultColorSpace: RGB
+*FileSystem: False
+*Throughput: "1"
+*LandscapeOrientation: Plus90
+*TTRasterizer: Type42
+
+*InputSlot:
+*DefaultInputSlot: Auto
+*InputSlot Auto/Auto: ""
+
+*PageSize:
+*PageRegion:
+*DefaultPageSize: A4
+*PageSize A4/A4: "<</PageSize[595 842]/ImagingBBox null>>setpagedevice"
+*PageSize A3/A3: "<</PageSize[842 1191]/ImagingBBox null>>setpagedevice"
+*PageSize A5/A5: "<</PageSize[420 595]/ImagingBBox null>>setpagedevice"
+*PageSize Letter/Letter: "<</PageSize[612 792]/ImagingBBox null>>setpagedevice"
+*PageSize Legal/Legal: "<</PageSize[612 1008]/ImagingBBox null>>setpagedevice"
+*PageRegion A4/A4: "<</PageSize[595 842]/ImagingBBox null>>setpagedevice"
+*PageRegion A3/A3: "<</PageSize[842 1191]/ImagingBBox null>>setpagedevice"
+*PageRegion A5/A5: "<</PageSize[420 595]/ImagingBBox null>>setpagedevice"
+*PageRegion Letter/Letter: "<</PageSize[612 792]/ImagingBBox null>>setpagedevice"
+*PageRegion Legal/Legal: "<</PageSize[612 1008]/ImagingBBox null>>setpagedevice"
+
+*DefaultResolution: 300dpi
+*Resolution 300dpi/300 DPI: "<</HWResolution[300 300]>>setpagedevice"
+*Resolution 600dpi/600 DPI: "<</HWResolution[600 600]>>setpagedevice"
+
+*DefaultColorModel: RGB
+*ColorModel RGB/Color: "<</cupsColorSpace 1>>setpagedevice"
+*ColorModel Gray/Grayscale: "<</cupsColorSpace 18>>setpagedevice"
+
+*DefaultMediaType: Plain
+*MediaType Plain/Plain Paper: ""
+*MediaType Photo/Photo Paper: ""
+
+*OpenUI *Copies/Number of Copies: PickOne
+*DefaultCopies: 1
+*Copies 1/1: ""
+*Copies 2/2: ""
+*Copies 3/3: ""
+*Copies 4/4: ""
+*Copies 5/5: ""
+*CloseUI: *Copies
+
+*OpenUI *Duplex/Double-Sided Printing: PickOne
+*DefaultDuplex: None
+*Duplex None/Off: "<</Duplex false>>setpagedevice"
+*Duplex DuplexNoTumble/Long Edge: "<</Duplex true/Tumble false>>setpagedevice"
+*Duplex DuplexTumble/Short Edge: "<</Duplex true/Tumble true>>setpagedevice"
+*CloseUI: *Duplex
+
+*cupsFilter: "application/vnd.cups-postscript 0 -"
+*cupsBackendOutputFormats: "application/postscript"
+
+*DefaultFont: Courier
+*Font Courier: Standard "(001.000)" Standard ROM
